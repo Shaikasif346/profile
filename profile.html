@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Shaik Kodivella Mahammad Asif — AI & Data Science</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --bg:#0A0E14;
+  --bg2:#111620;
+  --bg3:#181E2C;
+  --surface:#1C2436;
+  --border:#ffffff12;
+  --border2:#ffffff20;
+  --accent:#00D4A0;
+  --accent2:#00A87E;
+  --accent-dim:#00D4A010;
+  --accent-glow:#00D4A030;
+  --text:#F0F4FF;
+  --muted:#7A8BA8;
+  --muted2:#4A5B74;
+  --gold:#E8C87A;
+  --blue:#4A9EFF;
+}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Syne',sans-serif;
+  min-height:100vh;
+  overflow-x:hidden;
+}
+
+/* GRID BACKGROUND */
+body::before{
+  content:'';
+  position:fixed;
+  inset:0;
+  background-image:
+    linear-gradient(var(--border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--border) 1px, transparent 1px);
+  background-size:60px 60px;
+  pointer-events:none;
+  z-index:0;
+}
+body::after{
+  content:'';
+  position:fixed;
+  top:-30%;left:-20%;
+  width:70%;height:70%;
+  background:radial-gradient(ellipse, #00D4A008 0%, transparent 60%);
+  pointer-events:none;
+  z-index:0;
+}
+
+.page{position:relative;z-index:1;max-width:900px;margin:0 auto;padding:3rem 2rem 6rem;}
+
+/* FADE IN ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:translateY(0);}}
+@keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.5;}}
+@keyframes scanline{0%{transform:translateY(-100%);}100%{transform:translateY(400px);}}
+
+.fade-up{animation:fadeUp 0.7s ease both;}
+.fade-up:nth-child(1){animation-delay:0.05s;}
+.fade-up:nth-child(2){animation-delay:0.15s;}
+.fade-up:nth-child(3){animation-delay:0.25s;}
+.fade-up:nth-child(4){animation-delay:0.35s;}
+.fade-up:nth-child(5){animation-delay:0.45s;}
+.fade-up:nth-child(6){animation-delay:0.55s;}
+.fade-up:nth-child(7){animation-delay:0.65s;}
+
+/* HEADER */
+header{
+  display:grid;
+  grid-template-columns:1fr auto;
+  align-items:start;
+  gap:2rem;
+  padding:2.5rem 2.5rem 2rem;
+  background:var(--bg2);
+  border:1px solid var(--border2);
+  border-radius:20px;
+  margin-bottom:1.5rem;
+  position:relative;
+  overflow:hidden;
+  animation:fadeUp 0.7s ease both;
+}
+header::before{
+  content:'';
+  position:absolute;
+  top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg, transparent, var(--accent), transparent);
+}
+header::after{
+  content:'';
+  position:absolute;
+  top:0;left:0;bottom:0;width:2px;
+  background:linear-gradient(180deg, var(--accent), transparent);
+}
+.header-left{}
+.eyebrow{
+  font-family:'JetBrains Mono',monospace;
+  font-size:11px;
+  font-weight:400;
+  color:var(--accent);
+  letter-spacing:0.15em;
+  text-transform:uppercase;
+  margin-bottom:12px;
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+.eyebrow::before{content:'';width:20px;height:1px;background:var(--accent);}
+.name{
+  font-family:'Instrument Serif',serif;
+  font-size:clamp(2rem, 5vw, 3.2rem);
+  font-weight:400;
+  line-height:1.1;
+  color:var(--text);
+  margin-bottom:6px;
+  letter-spacing:-0.02em;
+}
+.name em{
+  font-style:italic;
+  color:var(--accent);
+}
+.tagline{
+  font-size:13px;
+  color:var(--muted);
+  font-weight:400;
+  margin-bottom:20px;
+  line-height:1.5;
+  max-width:440px;
+}
+.contact-list{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  list-style:none;
+}
+.contact-list li a,
+.contact-list li span{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  font-family:'JetBrains Mono',monospace;
+  font-size:11px;
+  color:var(--muted);
+  text-decoration:none;
+  padding:5px 12px;
+  border:1px solid var(--border2);
+  border-radius:6px;
+  background:var(--surface);
+  transition:all 0.2s;
+}
+.contact-list li a:hover{color:var(--accent);border-color:var(--accent);background:var(--accent-dim);}
+.contact-icon{width:10px;height:10px;border-radius:50%;background:var(--accent);display:inline-block;flex-shrink:0;}
+
+/* AVATAR */
+.avatar-wrap{flex-shrink:0;}
+.avatar{
+  width:110px;height:110px;
+  border-radius:16px;
+  background:var(--surface);
+  border:1px solid var(--border2);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:4px;
+  position:relative;
+  overflow:hidden;
+}
+.avatar::before{
+  content:'';
+  position:absolute;
+  top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg, transparent, var(--accent)50, transparent);
+}
+.avatar-initials{
+  font-family:'Instrument Serif',serif;
+  font-size:32px;
+  font-style:italic;
+  color:var(--accent);
+  line-height:1;
+}
+.avatar-sub{
+  font-family:'JetBrains Mono',monospace;
+  font-size:9px;
+  color:var(--muted2);
+  letter-spacing:0.1em;
+}
+.cgpa-badge{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  background:var(--accent-dim);
+  border:1px solid var(--accent)40;
+  border-radius:8px;
+  padding:6px 14px;
+  margin-top:10px;
+  font-family:'JetBrains Mono',monospace;
+  font-size:11px;
+  color:var(--accent);
+  width:110px;
+  justify-content:center;
+}
+.cgpa-dot{width:6px;height:6px;border-radius:50%;background:var(--accent);animation:pulse 2s ease infinite;}
+
+/* SECTIONS */
+.section{
+  margin-bottom:1.5rem;
+  animation:fadeUp 0.7s ease both;
+}
+.sec-header{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  margin-bottom:1rem;
+}
+.sec-num{
+  font-family:'JetBrains Mono',monospace;
+  font-size:10px;
+  color:var(--accent);
+  opacity:0.6;
+}
+.sec-title{
+  font-size:11px;
+  font-weight:600;
+  letter-spacing:0.18em;
+  text-transform:uppercase;
+  color:var(--muted);
+}
+.sec-line{flex:1;height:1px;background:var(--border2);}
+
+/* SUMMARY */
+.summary-card{
+  padding:1.5rem 2rem;
+  background:var(--bg2);
+  border:1px solid var(--border2);
+  border-radius:14px;
+  position:relative;
+  overflow:hidden;
+}
+.summary-card::before{
+  content:'';
+  position:absolute;
+  left:0;top:0;bottom:0;width:3px;
+  background:linear-gradient(180deg, var(--accent), var(--blue));
+  border-radius:3px 0 0 3px;
+}
+.summary-text{
+  font-size:14px;
+  line-height:1.85;
+  color:#A8BDD4;
+  font-weight:400;
+}
+.highlight{color:var(--text);font-weight:500;}
+
+/* SKILLS */
+.skills-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+  gap:10px;
+}
+.skill-block{
+  background:var(--bg2);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:1rem 1.25rem;
+  transition:border-color 0.2s, background 0.2s;
+}
+.skill-block:hover{border-color:var(--accent)40;background:var(--bg3);}
+.skill-label{
+  font-family:'JetBrains Mono',monospace;
+  font-size:10px;
+  color:var(--accent);
+  letter-spacing:0.1em;
+  text-transform:uppercase;
+  margin-bottom:10px;
+  display:flex;
+  align-items:center;
+  gap:6px;
+}
+.skill-label::before{content:'▸';font-size:8px;}
+.tags{display:flex;flex-wrap:wrap;gap:5px;}
+.tag{
+  font-size:11px;
+  padding:3px 9px;
+  border-radius:5px;
+  background:var(--surface);
+  border:1px solid var(--border2);
+  color:var(--muted);
+  font-family:'JetBrains Mono',monospace;
+  transition:all 0.15s;
+}
+.tag:hover{color:var(--accent);border-color:var(--accent)50;}
+
+/* EDUCATION */
+.edu-item{
+  display:grid;
+  grid-template-columns:1fr auto;
+  gap:1rem;
+  align-items:start;
+  padding:1.25rem 1.5rem;
+  background:var(--bg2);
+  border:1px solid var(--border);
+  border-radius:12px;
+  margin-bottom:8px;
+  transition:border-color 0.2s;
+}
+.edu-item:hover{border-color:var(--border2);}
+.edu-item.primary{border-color:var(--accent)30;}
+.edu-deg{font-size:14px;font-weight:600;color:var(--text);margin-bottom:3px;}
+.edu-inst{font-size:12px;color:var(--muted);margin-bottom:6px;}
+.edu-courses{font-size:11px;color:var(--muted2);line-height:1.6;font-family:'JetBrains Mono',monospace;}
+.edu-date{
+  font-family:'JetBrains Mono',monospace;
+  font-size:11px;
+  color:var(--muted2);
+  white-space:nowrap;
+  padding:3px 8px;
+  border:1px solid var(--border);
+  border-radius:5px;
+  background:var(--surface);
+}
+.cgpa-inline{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  margin-top:6px;
+  font-family:'JetBrains Mono',monospace;
+  font-size:11px;
+  color:var(--accent);
+  background:var(--accent-dim);
+  border:1px solid var(--accent)30;
+  padding:2px 10px;
+  border-radius:5px;
+}
+
+/* EXPERIENCE */
+.exp-card{
+  background:var(--bg2);
+  border:1px solid var(--border2);
+  border-radius:14px;
+  overflow:hidden;
+  margin-bottom:10px;
+}
+.exp-top{
+  display:grid;
+  grid-template-columns:1fr auto;
+  align-items:start;
+  gap:1rem;
+  padding:1.25rem 1.5rem;
+  border-bottom:1px solid var(--border);
+}
+.exp-role{font-size:15px;font-weight:600;color:var(--text);margin-bottom:3px;}
+.exp-company{font-size:12px;color:var(--accent);margin-bottom:2px;}
+.exp-loc{font-size:11px;color:var(--muted);font-family:'JetBrains Mono',monospace;}
+.exp-date{
+  font-family:'JetBrains Mono',monospace;
+  font-size:11px;
+  color:var(--muted2);
+  text-align:right;
+  white-space:nowrap;
+}
+.exp-body{padding:1.25rem 1.5rem;}
+.bullet{
+  display:flex;
+  gap:10px;
+  margin-bottom:8px;
+  font-size:13px;
+  line-height:1.65;
+  color:#8A9DBB;
+}
+.bullet::before{
+  content:'';
+  width:5px;height:5px;
+  border-radius:50%;
+  background:var(--accent);
+  flex-shrink:0;
+  margin-top:7px;
+}
+
+/* PROJECTS */
+.proj-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.proj-card{
+  background:var(--bg2);
+  border:1px solid var(--border);
+  border-radius:14px;
+  overflow:hidden;
+  transition:border-color 0.25s, transform 0.25s;
+  display:flex;
+  flex-direction:column;
+}
+.proj-card:hover{border-color:var(--accent)50;transform:translateY(-2px);}
+.proj-accent{height:3px;background:linear-gradient(90deg, var(--accent), var(--blue));}
+.proj-accent.gold{background:linear-gradient(90deg, var(--gold), #E87A3A);}
+.proj-inner{padding:1.25rem 1.5rem;flex:1;display:flex;flex-direction:column;}
+.proj-name{font-size:14px;font-weight:600;color:var(--text);margin-bottom:4px;line-height:1.3;}
+.proj-period{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--muted2);margin-bottom:10px;}
+.proj-tags{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:12px;}
+.proj-bullets{flex:1;}
+.metric-row{
+  display:flex;
+  gap:8px;
+  margin-top:12px;
+  flex-wrap:wrap;
+}
+.metric{
+  display:flex;
+  align-items:center;
+  gap:5px;
+  background:var(--accent-dim);
+  border:1px solid var(--accent)30;
+  border-radius:6px;
+  padding:4px 10px;
+  font-family:'JetBrains Mono',monospace;
+  font-size:11px;
+  font-weight:500;
+  color:var(--accent);
+}
+.metric.gold-m{background:#E8C87A08;border-color:#E8C87A30;color:var(--gold);}
+
+/* CERTIFICATIONS */
+.cert-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;}
+.cert-card{
+  padding:1rem 1.25rem;
+  background:var(--bg2);
+  border:1px solid var(--border);
+  border-radius:12px;
+  display:flex;
+  align-items:flex-start;
+  gap:12px;
+  transition:border-color 0.2s, background 0.2s;
+}
+.cert-card:hover{border-color:var(--accent)40;background:var(--bg3);}
+.cert-ico{
+  width:34px;height:34px;
+  border-radius:8px;
+  background:var(--accent-dim);
+  border:1px solid var(--accent)30;
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;
+}
+.cert-ico svg{width:14px;height:14px;stroke:var(--accent);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+.cert-name{font-size:12px;font-weight:500;color:var(--text);line-height:1.4;}
+.cert-issuer{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--muted2);margin-top:3px;}
+
+/* FOOTER */
+footer{
+  text-align:center;
+  padding-top:3rem;
+  font-family:'JetBrains Mono',monospace;
+  font-size:11px;
+  color:var(--muted2);
+  border-top:1px solid var(--border);
+  margin-top:1rem;
+}
+footer a{color:var(--accent);text-decoration:none;}
+footer a:hover{text-decoration:underline;}
+
+/* LINKS ROW */
+.links-row{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-bottom:1.5rem;
+}
+.link-btn{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  padding:8px 16px;
+  border:1px solid var(--border2);
+  border-radius:8px;
+  background:var(--bg2);
+  font-family:'JetBrains Mono',monospace;
+  font-size:11px;
+  color:var(--muted);
+  text-decoration:none;
+  transition:all 0.2s;
+}
+.link-btn:hover{color:var(--accent);border-color:var(--accent);background:var(--accent-dim);}
+.link-btn svg{width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+
+@media(max-width:640px){
+  .page{padding:1.5rem 1rem 4rem;}
+  header{grid-template-columns:1fr;gap:1.5rem;}
+  .avatar-wrap{display:flex;gap:12px;align-items:center;}
+  .proj-grid{grid-template-columns:1fr;}
+  .skills-grid{grid-template-columns:1fr 1fr;}
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <header>
+    <div class="header-left">
+      <div class="eyebrow">Portfolio · 2025</div>
+      <h1 class="name">Shaik Kodivella<br><em>Mahammad Asif</em></h1>
+      <p class="tagline">Data Science undergraduate building ML systems with measurable impact — trained on real-world pipelines, deployed on real infrastructure.</p>
+      <ul class="contact-list">
+        <li><a href="mailto:kodivellamahammad@gmail.com"><span class="contact-icon"></span>kodivellamahammad@gmail.com</a></li>
+        <li><span><span class="contact-icon"></span>+91 8008640126</span></li>
+        <li><a href="https://github.com/Shaikasif346" target="_blank"><span class="contact-icon"></span>github.com/Shaikasif346</a></li>
+        <li><a href="https://shaikasif346.github.io" target="_blank"><span class="contact-icon"></span>shaikasif346.github.io</a></li>
+        <li><a href="https://www.linkedin.com/in/sk-mahammadasif-3a5a06339/" target="_blank"><span class="contact-icon"></span>LinkedIn</a></li>
+        <li><span><span class="contact-icon"></span>Kadapa, Andhra Pradesh</span></li>
+      </ul>
+    </div>
+    <div class="avatar-wrap">
+      <div>
+        <div class="avatar">
+          <div class="avatar-initials">SKA</div>
+          <div class="avatar-sub">AI & DS · 2027</div>
+        </div>
+        <div class="cgpa-badge"><span class="cgpa-dot"></span>CGPA 9.04</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- SUMMARY -->
+  <div class="section fade-up">
+    <div class="sec-header">
+      <span class="sec-num">01</span>
+      <span class="sec-title">Professional Summary</span>
+      <div class="sec-line"></div>
+    </div>
+    <div class="summary-card">
+      <p class="summary-text">
+        Data Science undergraduate with experience building and deploying machine learning models with
+        <span class="highlight">measurable impact</span>, including a churn prediction system achieving
+        <span class="highlight">92% accuracy</span>. Skilled in Python, SQL, and Scikit-learn with expertise in
+        EDA, feature engineering, and model optimization. Experienced in
+        <span class="highlight">end-to-end pipeline development</span> and REST API deployment
+        to deliver scalable, data-driven solutions.
+      </p>
+    </div>
+  </div>
+
+  <!-- SKILLS -->
+  <div class="section fade-up">
+    <div class="sec-header">
+      <span class="sec-num">02</span>
+      <span class="sec-title">Technical Skills</span>
+      <div class="sec-line"></div>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-block">
+        <div class="skill-label">Languages</div>
+        <div class="tags">
+          <span class="tag">Python</span>
+          <span class="tag">SQL</span>
+          <span class="tag">Java</span>
+        </div>
+      </div>
+      <div class="skill-block">
+        <div class="skill-label">Libraries</div>
+        <div class="tags">
+          <span class="tag">Pandas</span>
+          <span class="tag">NumPy</span>
+          <span class="tag">Scikit-learn</span>
+          <span class="tag">TensorFlow</span>
+          <span class="tag">Matplotlib</span>
+          <span class="tag">Seaborn</span>
+        </div>
+      </div>
+      <div class="skill-block">
+        <div class="skill-label">Techniques</div>
+        <div class="tags">
+          <span class="tag">Machine Learning</span>
+          <span class="tag">EDA</span>
+          <span class="tag">Feature Engineering</span>
+          <span class="tag">SMOTE</span>
+          <span class="tag">Cross-Validation</span>
+          <span class="tag">Hyperparameter Tuning</span>
+          <span class="tag">Time-Series</span>
+          <span class="tag">Statistical Analysis</span>
+        </div>
+      </div>
+      <div class="skill-block">
+        <div class="skill-label">Deployment & Tools</div>
+        <div class="tags">
+          <span class="tag">Flask</span>
+          <span class="tag">REST API</span>
+          <span class="tag">Git</span>
+          <span class="tag">Jupyter</span>
+          <span class="tag">Google Colab</span>
+          <span class="tag">VS Code</span>
+          <span class="tag">MySQL</span>
+          <span class="tag">MATLAB</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- EDUCATION -->
+  <div class="section fade-up">
+    <div class="sec-header">
+      <span class="sec-num">03</span>
+      <span class="sec-title">Education</span>
+      <div class="sec-line"></div>
+    </div>
+
+    <div class="edu-item primary">
+      <div>
+        <div class="edu-deg">B.Tech — AI & Data Science (CSE)</div>
+        <div class="edu-inst">Saveetha School of Engineering, Saveetha University · Chennai</div>
+        <div class="edu-courses">Machine Learning · Deep Learning · Computer Vision · NLP · DBMS · Statistics & Probability · Data Structures & Algorithms · Data Visualization</div>
+        <div class="cgpa-inline">⬡ CGPA 9.04 / 10.0</div>
+      </div>
+      <div class="edu-date">2023 – 2027</div>
+    </div>
+
+    <div class="edu-item">
+      <div>
+        <div class="edu-deg">Senior Secondary (Class XII)</div>
+        <div class="edu-inst">Bheeram Sreedhar Reddy Junior College · Kadapa, AP</div>
+      </div>
+      <div class="edu-date">2021 – 2023</div>
+    </div>
+
+    <div class="edu-item">
+      <div>
+        <div class="edu-deg">Secondary School (Class X)</div>
+        <div class="edu-inst">Holy Rosary English Medium High School · Kadapa, AP</div>
+      </div>
+      <div class="edu-date">2019 – 2021</div>
+    </div>
+  </div>
+
+  <!-- EXPERIENCE -->
+  <div class="section fade-up">
+    <div class="sec-header">
+      <span class="sec-num">04</span>
+      <span class="sec-title">Internship Experience</span>
+      <div class="sec-line"></div>
+    </div>
+    <div class="exp-card">
+      <div class="exp-top">
+        <div>
+          <div class="exp-role">Data Science Intern</div>
+          <div class="exp-company">WearableMEMS Private Limited</div>
+          <div class="exp-loc">Rasipuram TK., Namakkal DT-637 406 · Supervisor: Dr. Ravi Doraiswami</div>
+        </div>
+        <div class="exp-date">Aug 2025<br>– Jan 2026</div>
+      </div>
+      <div class="exp-body">
+        <div class="bullet">Gathered, analyzed, and synthesized datasets to support technical troubleshooting and deliver actionable insights through structured data pipelines.</div>
+        <div class="bullet">Built data visualization dashboards using Python and Matplotlib; produced structured documentation and reports for stakeholders.</div>
+        <div class="bullet">Performed data cleaning, preprocessing, and SQL queries to resolve data pipeline issues and ensure data quality.</div>
+        <div class="bullet">Applied problem-solving skills to break down technical tasks independently, contributing to model evaluation and reporting workflows.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROJECTS -->
+  <div class="section fade-up">
+    <div class="sec-header">
+      <span class="sec-num">05</span>
+      <span class="sec-title">Projects</span>
+      <div class="sec-line"></div>
+    </div>
+    <div class="proj-grid">
+
+      <div class="proj-card">
+        <div class="proj-accent"></div>
+        <div class="proj-inner">
+          <div class="proj-name">Customer Churn Prediction System</div>
+          <div class="proj-period">Machine Learning · Jan 2025 – Apr 2025</div>
+          <div class="proj-tags">
+            <span class="tag">Python</span>
+            <span class="tag">Scikit-learn</span>
+            <span class="tag">Random Forest</span>
+            <span class="tag">Flask</span>
+            <span class="tag">SMOTE</span>
+            <span class="tag">Pandas</span>
+          </div>
+          <div class="proj-bullets">
+            <div class="bullet">Deployed churn prediction model enabling identification of high-risk customers to support retention strategy decisions.</div>
+            <div class="bullet">Comprehensive EDA and data cleaning on 10,000+ records; identified key churn drivers through feature importance analysis.</div>
+            <div class="bullet">Applied SMOTE for class imbalance; deployed via REST API with Flask for real-time predictions.</div>
+          </div>
+          <div class="metric-row">
+            <span class="metric">92% accuracy</span>
+            <span class="metric">+18% F1-score</span>
+            <span class="metric">&lt;200ms API</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-accent gold"></div>
+        <div class="proj-inner">
+          <div class="proj-name">Energy Consumption Monitoring & Analysis System</div>
+          <div class="proj-period">Data Analysis · May 2024 – Aug 2024</div>
+          <div class="proj-tags">
+            <span class="tag">Python</span>
+            <span class="tag">Pandas</span>
+            <span class="tag">NumPy</span>
+            <span class="tag">MATLAB</span>
+            <span class="tag">Time-Series</span>
+          </div>
+          <div class="proj-bullets">
+            <div class="bullet">Collected and analyzed electrical energy consumption data across 5+ load conditions using precision energy meters.</div>
+            <div class="bullet">Developed Python analysis scripts with automated data cleaning and validation pipeline.</div>
+            <div class="bullet">Applied time-series analysis and statistical modeling to identify consumption patterns.</div>
+          </div>
+          <div class="metric-row">
+            <span class="metric gold-m">98% accuracy</span>
+            <span class="metric gold-m">50% faster anomaly detection</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- LINKS -->
+  <div class="section fade-up">
+    <div class="sec-header">
+      <span class="sec-num">06</span>
+      <span class="sec-title">Online Presence</span>
+      <div class="sec-line"></div>
+    </div>
+    <div class="links-row">
+      <a class="link-btn" href="https://github.com/Shaikasif346" target="_blank">
+        <svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+        github.com/Shaikasif346
+      </a>
+      <a class="link-btn" href="https://shaikasif346.github.io" target="_blank">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        shaikasif346.github.io
+      </a>
+      <a class="link-btn" href="https://www.linkedin.com/in/sk-mahammadasif-3a5a06339/" target="_blank">
+        <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+        sk-mahammadasif
+      </a>
+    </div>
+  </div>
+
+  <!-- CERTIFICATIONS -->
+  <div class="section fade-up">
+    <div class="sec-header">
+      <span class="sec-num">07</span>
+      <span class="sec-title">Certifications</span>
+      <div class="sec-line"></div>
+    </div>
+    <div class="cert-grid">
+      <div class="cert-card">
+        <div class="cert-ico">
+          <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <div>
+          <div class="cert-name">Java SE 17 Developer</div>
+          <div class="cert-issuer">Oracle Certified</div>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-ico">
+          <svg viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="10" ry="4"/><path d="M2 12c0 2.21 4.48 4 10 4s10-1.79 10-4"/><path d="M2 12v6c0 2.21 4.48 4 10 4s10-1.79 10-4v-6"/></svg>
+        </div>
+        <div>
+          <div class="cert-name">Database SQL Specialist</div>
+          <div class="cert-issuer">Oracle Certified</div>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-ico">
+          <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+        </div>
+        <div>
+          <div class="cert-name">Cloud Infrastructure 2025 — Generative AI</div>
+          <div class="cert-issuer">Oracle Certified</div>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-ico">
+          <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        </div>
+        <div>
+          <div class="cert-name">Career Development Workshop Program</div>
+          <div class="cert-issuer">September 2024</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>Built with precision · <a href="https://shaikasif346.github.io" target="_blank">shaikasif346.github.io</a> · Shaik Kodivella Mahammad Asif &copy; 2025</p>
+  </footer>
+</div>
+
+<script>
+// Intersection Observer for staggered section reveal
+const sections = document.querySelectorAll('.section');
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if(e.isIntersecting){
+      e.target.style.opacity = '1';
+      e.target.style.transform = 'translateY(0)';
+    }
+  });
+}, {threshold: 0.08});
+
+sections.forEach((s, i) => {
+  s.style.opacity = '0';
+  s.style.transform = 'translateY(20px)';
+  s.style.transition = `opacity 0.6s ease ${i * 0.07}s, transform 0.6s ease ${i * 0.07}s`;
+  io.observe(s);
+});
+</script>
+</body>
+</html>
